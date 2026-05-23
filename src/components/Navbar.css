@@ -1,58 +1,113 @@
 /* src/components/Navbar.css */
+
 .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 15px 50px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 70px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 40px;
-  background: #ffffff;
   box-sizing: border-box;
-  z-index: 9999;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  z-index: 1000;
 }
 
 .logo {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: bold;
   color: #ff4d6d;
+  font-family: 'Georgia', serif;
 }
 
 .nav-links {
   display: flex;
-  gap: 30px;
   list-style: none;
+  gap: 30px;
   margin: 0;
   padding: 0;
 }
 
-.nav-links li a {
+.nav-links li, .nav-links a {
   text-decoration: none;
-  color: #333333;
-  font-weight: 500;
-  transition: 0.3s;
+  color: #333;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
 }
 
-.nav-links li a:hover {
+.nav-links a:hover {
   color: #ff4d6d;
 }
 
 .nav-icons {
   display: flex;
-  gap: 20px;
   align-items: center;
+  gap: 25px;
 }
 
 .icon {
   font-size: 20px;
-  color: #333333;
+  color: #333;
   cursor: pointer;
-  transition: 0.3s;
+  transition: 0.2s;
 }
 
 .icon:hover {
   color: #ff4d6d;
+}
+
+/* --- POPUP SPECIFIC STYLES --- */
+.user-icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.login-popup-box {
+  position: absolute;
+  top: 35px;
+  right: -10px;
+  background-color: white;
+  min-width: 130px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  padding: 5px 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 1001;
+}
+
+.popup-link {
+  background: none;
+  border: none;
+  padding: 12px 15px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  text-decoration: none;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  transition: 0.2s;
+}
+
+.popup-link:hover {
+  background-color: #fff5f6;
+  color: #ff4d6d;
+}
+
+.button-reset {
+  font-family: inherit;
+}
+
+.login-popup-box hr {
+  border: 0;
+  border-top: 1px solid #f0f0f0;
+  margin: 0;
 }

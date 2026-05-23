@@ -1,0 +1,45 @@
+/* පේජ් එකේ මුළු උසම ගන්න */
+.login-wrapper {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+/* වම් පැත්තේ පින්තූරය */
+.left-side {
+  flex: 1;
+  background-image: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1000');
+  background-size: cover;
+  background-position: center;
+}
+
+/* දකුණු පැත්තේ ෆෝම් එක */
+.right-side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  width: 350px;
+  text-align: center;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #803d80;
+  color: white;
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+}

@@ -1,10 +1,12 @@
 // src/components/Navbar.js
-import React from "react";
+import React, { useState } from "react";
 import "./Navbar.css"; 
 import { Link } from "react-router-dom"; 
 import { FaUser, FaShoppingCart } from "react-icons/fa";
 
 function Navbar() {
+  const [showPopup, setShowPopup] = useState(false);
+
   return (
     <nav className="navbar">
       <div className="logo">🍰 Sweet Bliss</div>
@@ -17,7 +19,19 @@ function Navbar() {
       </ul>
 
       <div className="nav-icons">
-        <FaUser className="icon" />
+        <div className="user-icon-wrapper" onClick={() => setShowPopup(!showPopup)}>
+          <FaUser className="icon" />
+          
+          {showPopup && (
+            <div className="login-popup-box">
+              <Link to="/login" className="popup-link">Login</Link>
+              <hr />
+              {/* 👈 මෙන්න දැන් Register එකත් කෙලින්ම Page එකකට Link කලා */}
+              <Link to="/register" className="popup-link">Register</Link>
+            </div>
+          )}
+        </div>
+        
         <FaShoppingCart className="icon" />
       </div>
     </nav>
