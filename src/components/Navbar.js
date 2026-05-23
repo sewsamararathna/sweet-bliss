@@ -1,26 +1,25 @@
+// src/components/Navbar.js
+import React from "react";
+import "./Navbar.css"; 
+import { Link } from "react-router-dom"; 
 import { FaUser, FaShoppingCart } from "react-icons/fa";
 
 function Navbar() {
   return (
     <nav className="navbar">
-
-      {/* LOGO LEFT */}
       <div className="logo">🍰 Sweet Bliss</div>
 
-      {/* MENU CENTER */}
       <ul className="nav-links">
-        <li>Home</li>
-        <li>Cakes</li>
+        <li><Link to="/">Home</Link></li>
+        <li><Link to="/cakes">Cakes</Link></li>
         <li>About</li>
         <li>Contact</li>
       </ul>
 
-      {/* ICONS RIGHT */}
       <div className="nav-icons">
         <FaUser className="icon" />
         <FaShoppingCart className="icon" />
       </div>
-
     </nav>
   );
 }
