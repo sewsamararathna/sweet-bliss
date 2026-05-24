@@ -1,0 +1,111 @@
+/* src/pages/Register.css */
+
+.register-split-container {
+  display: flex;
+  margin-top: 70px; /* Navbar එකට යටින් පටන් ගන්න */
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #ffffff;
+}
+
+/* LEFT IMAGE SIDE */
+.register-image-side {
+  flex: 1.2;
+  background-image: url('https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=1000&q=80');
+  background-size: cover;
+  background-position: center;
+}
+
+/* RIGHT FORM SIDE */
+.register-form-side {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  background-color: #ffffff;
+}
+
+.register-form-wrapper {
+  width: 100%;
+  max-width: 400px; /* පෙට්ටියේ පළල පිළිවෙළකට හැදුවා */
+}
+
+.register-title-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.register-title-header h2 {
+  font-size: 1.5rem;
+  color: #333;
+  margin: 0;
+  font-weight: 400;
+}
+
+.register-title-header h1 {
+  font-size: 2.1rem;
+  color: #5d447a; /* පර්පල් තීම් එක */
+  margin: 5px 0 0 0;
+}
+
+/* FORM FIELDS PILIWELA */
+.actual-register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* හැම input එකක් අතරම සමාන පරතරයක් */
+}
+
+.actual-register-form input[type="text"],
+.actual-register-form input[type="email"],
+.actual-register-form input[type="password"] {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  font-size: 15px;
+  outline: none;
+  box-sizing: border-box;
+  transition: 0.2s;
+}
+
+/* Click කරාම ලස්සන වෙන්න */
+.actual-register-form input:focus {
+  border-color: #64b5f6;
+  box-shadow: 0 0 0 3px rgba(100, 181, 246, 0.2);
+}
+
+/* Checkbox එක */
+.register-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #555;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* Purple Button */
+.register-purple-btn {
+  background-color: #5e4b70;
+  color: white;
+  border: none;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-top: 10px;
+}
+
+.register-purple-btn:hover {
+  background-color: #493a57;
+}
+
+/* Responsive (Phone වලට) */
+@media (max-width: 768px) {
+  .register-image-side { display: none; }
+}

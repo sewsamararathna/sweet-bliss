@@ -1,0 +1,203 @@
+/* src/pages/Cakes.css */
+
+.cakes-page-container {
+  display: flex; /* 👈 මේකෙන් තමයි වම් සහ දකුණු පැති දෙක වෙන් කරන්නේ */
+  margin-top: 70px; /* Navbar එකට යටින් පටන් ගන්න */
+  min-height: calc(100vh - 70px);
+  background-color: #f9f9f9;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- 1. වම් පැත්තේ SIDEBAR CSS --- */
+.sidebar-categories {
+  width: 260px;
+  background-color: #ffffff;
+  padding: 30px 20px;
+  border-right: 1px solid #eeeeee;
+  box-sizing: border-box;
+  
+  /* Page එක scroll කරද්දී Sidebar එක එකතැන ස්ථාවරව තියාගන්න */
+  position: sticky;
+  top: 70px;
+  height: calc(100vh - 70px);
+}
+
+.sidebar-categories h3 {
+  font-size: 1.2rem;
+  color: #333333;
+  margin-top: 0;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #ff4d6d;
+}
+
+.sidebar-categories ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-categories ul li {
+  padding: 12px 15px;
+  font-size: 1rem;
+  color: #555555;
+  cursor: pointer;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+/* Mouse එක උඩට ලං කරද්දී ලස්සනට පින්ක් වෙන්න */
+.sidebar-categories ul li:hover {
+  background-color: #fff5f6;
+  color: #ff4d6d;
+  padding-left: 20px; 
+}
+
+/* Select වෙලා තියෙන Category එක පින්ක් පාටින් highlight වෙන්න */
+.sidebar-categories ul li.active {
+  background-color: #ff4d6d;
+  color: #ffffff;
+}
+
+/* --- 2. දකුණු පැත්තේ CAKES CONTENT AREA --- */
+.cakes-content-area {
+  flex: 1;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.cakes-page-header {
+  margin-bottom: 30px;
+}
+
+.cakes-page-header h2 {
+  font-size: 2.2rem;
+  color: #222222;
+  margin: 0 0 5px 0;
+}
+
+.cakes-page-header p {
+  color: #777777;
+  margin: 0;
+  text-transform: capitalize;
+}
+
+/* Cakes Grid (කාඩ් පේළියට හැදෙන ක්‍රමය) */
+.cakes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+/* Cake Card එකේ Design එක */
+.cake-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.cake-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.cake-img-wrapper {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.cake-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.cake-card:hover .cake-img {
+  transform: scale(1.05);
+}
+
+.cake-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cake-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #333333;
+}
+
+.cake-price {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ff4d6d;
+  margin: 0;
+}
+
+.add-to-cart-btn {
+  padding: 10px;
+  background-color: #ff4d6d;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 5px;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #e63956;
+}
+
+/* 📱 PHONE එකෙන් බලද්දී Sidebar එක උඩට ඇවිත් හරස් අතට හැඩගැසෙන ක්‍රමය (Responsive) */
+@media (max-width: 768px) {
+  .cakes-page-container {
+    flex-direction: column;
+  }
+  
+  .sidebar-categories {
+    width: 100%;
+    height: auto;
+    position: static;
+    border-right: none;
+    border-bottom: 1px solid #eeeeee;
+    padding: 20px;
+  }
+  
+  .sidebar-categories ul {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+  
+  .sidebar-categories ul li {
+    margin-bottom: 0;
+    white-space: nowrap;
+  }
+  
+  .cakes-content-area {
+    padding: 20px;
+  }
+  /* Cakes.css එකේ අන්තිමට මේක පේස්ට් කරන්න */
+.category-highlight {
+  color: #ff4d6d;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  background-color: #fff5f6;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+}
